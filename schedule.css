@@ -1,0 +1,286 @@
+/* ===== 시간표&커리큘럼: 탭(겨울방학 특강 / 정규수업 고등 / 정규수업 중등 / 커리큘럼) =====
+   style.css, subpage.css 다음에 불러옵니다. */
+.sp-panel[hidden], .wc[hidden], .cs[hidden] { display: none !important; }
+
+/* ----- 탭마다 쓰는 색 (머리 띠 + 고른 탭) -----
+   색을 바꾸고 싶으면 아래 네 줄의 색 번호만 고치면 됩니다. */
+#panel-winter,     .sched-tabs a[data-panel="winter"]     { --panel: var(--c-primary); --panel-dark: var(--c-primary-dark); }
+#panel-high,       .sched-tabs a[data-panel="high"]       { --panel: #17716c; --panel-dark: #0f5752; } /* 정규 고등: 짙은 청록 */
+#panel-middle,     .sched-tabs a[data-panel="middle"]     { --panel: #4c5ba3; --panel-dark: #3a4787; } /* 정규 중등: 남보라 */
+#panel-curriculum, .sched-tabs a[data-panel="curriculum"] { --panel: #34495c; --panel-dark: #24394b; } /* 커리큘럼: 차분한 먹남색 */
+
+/* 커리큘럼 안에서 과정 종류별 색 */
+.cp-section.is-winter, .cs.is-winter { --sec: var(--c-primary); }
+.cp-section.is-high,   .cs.is-high   { --sec: #17716c; }
+.cp-section.is-middle, .cs.is-middle { --sec: #4c5ba3; }
+
+/* ----- 위쪽 탭 ----- */
+.sched-tabs .curr-tabs-inner { align-items: center; }
+.sched-tabs a { gap: 8px; }
+.tab-sep { flex-shrink: 0; width: 1px; height: 20px; margin: 0 6px; background: var(--c-line); }
+
+.sched-tabs a[data-panel]::before {
+  content: ""; flex-shrink: 0; width: 6px; height: 6px; border-radius: 50%; background: var(--panel);
+}
+.sched-tabs a.is-winter { color: var(--c-primary); }
+.sched-tabs a.is-winter::before { background: var(--c-accent); }
+
+.sched-tabs a[data-panel].is-active { background: var(--panel); color: #fff; border-color: var(--panel-dark); }
+.sched-tabs a[data-panel].is-active::before { background: #fff; }
+
+/* ----- 구역 머리 띠 ----- */
+.sp-banner { padding: 52px 0 44px; text-align: center; background: var(--panel, var(--c-primary)); color: #fff; }
+.sp-banner.is-regular { border-bottom: 0; }
+.sp-badge {
+  display: inline-block; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .12em;
+  background: rgba(255, 255, 255, .18); color: #fff;
+}
+.sp-title { font-size: clamp(28px, 3.4vw, 38px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; color: #fff; }
+.sp-lead { margin-top: 10px; font-size: 17px; line-height: 1.7; color: rgba(255, 255, 255, .88); }
+.is-winter .sp-lead { font-size: 20px; font-weight: 700; color: #fff; }
+
+.sp-jump { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.sp-jump a {
+  min-width: 64px; height: 38px; padding: 0 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, .45); border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  font-size: 15px; font-weight: 700; color: #fff;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.sp-jump a:hover { border-color: #fff; background: #fff; color: var(--panel-dark); }
+
+.sp-body { padding: 40px 0 72px; }
+.sp-body.is-tint { background: var(--c-tint); }
+
+/* 정규수업: 큰 제목 밑줄과 항목 세로선도 탭 색에 맞추기 */
+#panel-high .sched-title, #panel-middle .sched-title { color: var(--panel); }
+#panel-high .sched-title::after, #panel-middle .sched-title::after { background: var(--panel); }
+#panel-high .sched-info .cls-name, #panel-middle .sched-info .cls-name { border-left-color: var(--panel); }
+#panel-high .sched-btn, #panel-middle .sched-btn { background: var(--panel); border-color: var(--panel); }
+#panel-high .sched-btn:hover, #panel-middle .sched-btn:hover { background: var(--panel-dark); border-color: var(--panel-dark); }
+
+/* 편집 모드: 색 띠 위에서는 흰 점선 */
+html.is-editing .sp-banner [data-edit] { outline-color: rgba(255, 255, 255, .5); }
+html.is-editing .sp-banner [data-edit]:hover,
+html.is-editing .sp-banner [data-edit]:focus { outline-color: #fff; background-color: rgba(255, 255, 255, .08); }
+html.is-editing .sp-banner .winter-info [data-edit] { outline-color: var(--c-primary); }
+
+/* ----- 수업 시간 글자 (여러 줄) ----- */
+.time-lines { font-size: 16px; line-height: 1.8; color: var(--c-sub); }
+.time-lines b, .time-lines strong { color: var(--c-text); font-weight: 700; margin-right: 4px; }
+/* 굵게(Ctrl+B)로 바꾼 시간 글자에는 왼쪽 세로선이 붙지 않게 */
+.sched-info .time-lines strong, .sched-info .cls-book strong { padding-left: 0; border-left: 0; }
+.time-lines.is-many { column-count: 2; column-gap: 40px; }
+.tbd { font-size: 14px; color: var(--c-muted); }
+
+/* ----- 정규수업: 반 목록 ----- */
+.sp-panel .sched-block { scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + 8px); }
+.sp-panel .sched-block:last-child { border-bottom: 0; }
+.sched-sub {
+  margin: 10px 0 8px; text-align: center;
+  font-size: 16px; font-weight: 700; color: var(--panel, var(--c-primary));
+}
+.sp-panel .sched-info {
+  flex: 1; display: grid; grid-template-columns: minmax(220px, 340px) 1fr;
+  gap: 6px 28px; align-items: start;
+}
+.sp-panel .sched-info .cls-name { line-height: 1.5; padding-top: 2px; }
+.sched-info .sub { font-weight: 500; color: var(--c-muted); }
+.cls-detail { display: grid; gap: 6px; min-width: 0; }
+.cls-book { display: flex; align-items: baseline; gap: 8px; font-size: 15px; color: var(--c-sub); }
+.cls-book-label {
+  flex-shrink: 0; padding: 1px 7px; border: 1px solid var(--c-line); border-radius: 3px;
+  font-size: 12px; font-weight: 700; color: var(--c-muted); background: #fff;
+}
+
+/* ----- 겨울방학 특강 ----- */
+.winter-info {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  max-width: 900px; margin: 28px auto 0; text-align: left;
+  background: #fff; color: var(--c-text); border-radius: 8px;
+}
+.winter-info div { padding: 16px 22px; }
+.winter-info div + div { border-left: 1px solid var(--c-tint-line); }
+.winter-info dt { font-size: 13px; color: var(--c-muted); }
+.winter-info dd { font-size: 16px; font-weight: 600; }
+.winter-info a:hover { color: var(--c-primary); text-decoration: underline; }
+.winter-note { text-align: center; font-size: 14px; color: var(--c-muted); }
+
+.winter-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0 28px; }
+.wf-btn {
+  height: 38px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid var(--c-tint-line); background: #fff;
+  font-size: 15px; font-weight: 600; color: var(--c-sub);
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.wf-btn:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.wf-btn[aria-pressed="true"] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+
+.winter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.wc {
+  display: flex; flex-direction: column;
+  background: #fff; border: 1px solid var(--c-tint-line); border-top: 3px solid var(--c-primary);
+  border-radius: 6px; padding: 22px 22px 20px;
+}
+.wc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.wc-grade {
+  font-size: 13px; font-weight: 700; color: var(--c-primary);
+  background: var(--c-primary-soft); padding: 3px 10px; border-radius: 999px;
+}
+.wc-status { font-size: 12px; font-weight: 700; padding: 1px 8px; border: 1px solid currentColor; border-radius: 3px; }
+.wc-status.is-open { color: var(--c-primary); }
+.wc-status.is-hot { color: var(--c-accent); }
+.wc-status.is-closed { color: var(--c-muted); }
+.wc h3 { font-size: 18px; line-height: 1.4; letter-spacing: -.01em; margin-bottom: 14px; }
+.wc-times { padding: 12px 0; border-top: 1px solid var(--c-text); border-bottom: 1px solid var(--c-line); }
+.wc-label { font-size: 13px; color: var(--c-muted); margin-bottom: 2px; }
+.wc-times .time-lines { font-size: 15px; }
+.wc-meta { display: grid; gap: 4px; margin-top: 12px; font-size: 14px; }
+.wc-meta div { display: flex; gap: 10px; }
+.wc-meta dt { width: 40px; flex-shrink: 0; color: var(--c-muted); }
+.wc-link { margin-top: auto; padding-top: 16px; font-size: 15px; font-weight: 600; color: var(--c-primary); }
+.wc-link:hover { text-decoration: underline; }
+
+/* ----- 커리큘럼: 과정 고르기 ----- */
+.cp-picker {
+  display: grid; gap: 18px; margin-bottom: 28px; padding: 22px 24px;
+  background: #fff; border: 1px solid var(--c-tint-line); border-radius: 8px;
+}
+.cp-section + .cp-section { padding-top: 18px; border-top: 1px solid var(--c-line); }
+.cp-level {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  font-size: 14px; font-weight: 800; letter-spacing: .02em; color: var(--sec);
+}
+.cp-level::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sec); }
+.cp-group { display: grid; grid-template-columns: 220px 1fr; gap: 12px; align-items: start; }
+.cp-group + .cp-group { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--c-line); }
+.cp-label { padding-top: 6px; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--c-sub); }
+.cp-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-chip {
+  padding: 6px 14px; border: 1px solid var(--c-line); border-radius: 999px; background: #fff;
+  font-size: 14px; font-weight: 600; color: var(--c-sub);
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+.cp-chip:hover { border-color: var(--sec); color: var(--sec); }
+.cp-chip.is-active { background: var(--sec); border-color: var(--sec); color: #fff; }
+
+/* ----- 커리큘럼: 상세 ----- */
+.cs {
+  background: #fff; border: 1px solid var(--c-tint-line); border-top: 4px solid var(--sec, var(--c-primary));
+  border-radius: 8px; padding: 36px;
+  scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + 8px);
+}
+.cs .eyebrow { color: var(--sec, var(--c-primary)); }
+.cs-title { font-size: 28px; line-height: 1.35; letter-spacing: -.02em; }
+.cs-title .sub { font-size: 18px; font-weight: 500; color: var(--c-muted); }
+.cs-goal { margin-top: 6px; font-size: 17px; color: var(--c-sub); }
+
+/* 대상 | 수업 시간 | 교재 | 수업 특징 */
+.cs-facts {
+  display: grid; grid-template-columns: .8fr 1.25fr 1fr 1.25fr;
+  margin: 24px 0 28px; border-top: 2px solid var(--c-text);
+}
+.cs-facts > div { padding: 14px 18px; border-bottom: 1px solid var(--c-line); }
+.cs-facts > div + div { border-left: 1px solid var(--c-line); }
+.cs-facts .is-feat { background: #fbfdfe; }
+.cs-facts dt { font-size: 13px; color: var(--c-muted); margin-bottom: 4px; }
+.cs-facts dd { font-size: 15px; font-weight: 600; line-height: 1.6; }
+.cs-facts .time-lines { font-size: 15px; font-weight: 500; }
+.cs-facts .is-feat p { font-weight: 500; color: var(--c-text); }
+
+/* 주차별 진도 */
+.cw-heading { margin-bottom: 12px; font-size: 15px; font-weight: 800; color: var(--c-text); }
+.cw-track + .cw-track { margin-top: 26px; }
+.cw-track-name { margin-bottom: 10px; }
+.cw-track-name span {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  background: var(--sec, var(--c-primary)); color: #fff; font-size: 14px; font-weight: 700;
+}
+.cs-steps {
+  display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr));
+  gap: 10px; margin-bottom: 8px;
+}
+.cs-steps li {
+  display: flex; flex-direction: column;
+  background: #fbfdfe; border: 1px solid var(--c-tint-line); border-top: 3px solid var(--sec, var(--c-primary));
+  border-radius: 4px; padding: 14px 12px;
+}
+.cs-steps .step-no { font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--sec, var(--c-primary)); }
+.cs-steps .step-desc { margin-top: 6px; font-size: 13.5px; line-height: 1.6; color: var(--c-text); word-break: keep-all; }
+.wk-when { margin-top: auto; padding-top: 8px; font-size: 12px; font-weight: 600; color: var(--c-muted); }
+.step-detail { display: none; }
+.cw-note { margin-top: 12px; font-size: 14px; color: var(--c-sub); }
+.cs-back { display: inline-block; margin-top: 20px; }
+.curr-note { margin-top: 20px; font-size: 14px; color: var(--c-muted); }
+
+/* 창이 좁아지면 두 줄 이상 (8개 → 4개씩, 6개 → 3개씩) */
+@media (max-width: 1100px) {
+  .cs-steps { grid-template-columns: repeat(var(--nt, 4), minmax(0, 1fr)); }
+  .cs-steps li { padding: 16px 14px; }
+  .cs-steps .step-desc { font-size: 14px; }
+}
+
+/* ----- 태블릿 ----- */
+@media (max-width: 1024px) {
+  .winter-grid { grid-template-columns: repeat(2, 1fr); }
+  .cs { padding: 28px; }
+  .sp-panel .sched-info { grid-template-columns: minmax(200px, 260px) 1fr; }
+  .cs-facts { grid-template-columns: 1fr 1fr; }
+  .cs-facts > div:nth-child(odd) { border-left: 0; }
+  .cp-group { grid-template-columns: 180px 1fr; }
+}
+
+/* ----- 휴대폰 ----- */
+@media (max-width: 640px) {
+  .sp-banner { padding: 40px 0 32px; }
+  .sp-lead { font-size: 15px; }
+  .is-winter .sp-lead { font-size: 17px; }
+  .sp-body { padding: 28px 0 56px; }
+  .sp-jump { margin-top: 18px; }
+  .sp-jump a { height: 36px; min-width: 56px; padding: 0 14px; font-size: 14px; }
+
+  .sp-panel .sched-info { grid-template-columns: 1fr; }
+  .time-lines { font-size: 15px; }
+  .time-lines.is-many { column-count: 1; }
+  .cls-book { font-size: 14px; }
+
+  .winter-info { grid-template-columns: 1fr; margin-top: 22px; }
+  .winter-info div { padding: 12px 16px; }
+  .winter-info div + div { border-left: 0; border-top: 1px solid var(--c-tint-line); }
+  .winter-filter { justify-content: flex-start; margin: 18px 0 18px; }
+  .wf-btn { height: 36px; padding: 0 14px; font-size: 14px; }
+  .winter-grid { grid-template-columns: 1fr; gap: 16px; }
+  .wc { padding: 18px; }
+
+  .cp-picker { padding: 16px; }
+  .cp-group { grid-template-columns: 1fr; gap: 8px; }
+  .cp-label { padding-top: 0; }
+  .cp-chip { font-size: 13px; padding: 6px 12px; }
+
+  .cs { padding: 22px 16px; }
+  .cs-title { font-size: 22px; }
+  .cs-title .sub { font-size: 15px; }
+  .cs-goal { font-size: 15px; }
+  .cs-facts { grid-template-columns: 1fr; }
+  .cs-facts > div + div { border-left: 0; }
+
+  /* 주차: 8개 → 4개씩, 6개 → 3개씩. 칸을 누르면 아래에 진도가 나옵니다 */
+  .cs-steps { gap: 6px; margin-bottom: 0; }
+  .cs-steps li { padding: 12px 4px; text-align: center; cursor: pointer; }
+  .cs-steps .step-no { font-size: 12px; }
+  .cs-steps .wk-sfx, .cs-steps .step-desc, .cs-steps .wk-when { display: none; }
+  .cs-steps li.is-picked { background: var(--sec, var(--c-primary)); border-color: var(--sec, var(--c-primary)); }
+  .cs-steps li.is-picked .step-no { color: #fff; }
+  .step-detail {
+    display: block; margin: 10px 0 4px; padding: 14px 16px;
+    border-radius: 6px; background: var(--c-primary-soft);
+  }
+  .step-detail .step-no { font-size: 13px; font-weight: 800; color: var(--sec, var(--c-primary)); }
+  .step-detail-body { margin-top: 4px; font-size: 15px; line-height: 1.7; color: var(--c-text); }
+  .step-detail .wk-when { margin-top: 6px; padding-top: 0; }
+
+  html.is-editing .cs-steps .step-desc { display: block; text-align: left; font-size: 13px; }
+  html.is-editing .step-detail { display: none; }
+}
