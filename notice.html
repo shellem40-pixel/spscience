@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공지사항 | SP 과학 전문 학원</title>
+  <meta name="description" content="일산 과학학원 SP 과학 전문 학원 공지사항. 개강, 특강, 휴원 등 학원 소식을 알려 드립니다.">
+  <link rel="canonical" href="https://gritscience.kr/notice.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SP 과학 전문 학원">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://gritscience.kr/notice.html">
+  <meta property="og:title" content="공지사항 - SP 과학 전문 학원">
+  <meta property="og:description" content="개강, 특강, 휴원 등 학원 소식을 알려 드립니다.">
+  <meta property="og:image" content="https://gritscience.kr/assets/images/HOME_photo1.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css?v=20261117d">
+  <link rel="stylesheet" href="subpage.css?v=20261117d">
+  <link rel="stylesheet" href="board.css?v=20261205a">
+  <link rel="stylesheet" href="editor.css?v=20261118a">
+  <link rel="stylesheet" href="consult.css?v=20261206b">
+  <script src="editor.js?v=20261222a"></script>
+</head>
+<body data-page="notice">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <h1 data-edit="head-title">공지사항</h1>
+        <p data-edit="head-text">개강, 특강, 휴원 등 학원 소식을 알려 드립니다.</p>
+      </div>
+    </section>
+
+    <!-- 글은 data/notices.json (글 관리 페이지) 에서, 없으면 data/notices.js 에서 불러옵니다 -->
+    <section class="section section-tight">
+      <div class="container board-wrap" id="notice-root"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data/notices.js?v=20261222a"></script>
+  <script src="richtext.js?v=20261205a"></script>
+  <script src="app.js?v=20261222a"></script>
+  <script src="consult.js?v=20261206b"></script>
+</body>
+</html>

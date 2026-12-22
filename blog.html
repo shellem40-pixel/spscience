@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>과학 학습 블로그 | SP 과학 전문 학원</title>
+  <meta name="description" content="일산 과학학원 SP 과학 전문 학원의 학습 블로그. 수능 과학, 내신 과학, 입시 자료, 공부 자극 글을 연재합니다.">
+  <link rel="canonical" href="https://gritscience.kr/blog.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SP 과학 전문 학원">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://gritscience.kr/blog.html">
+  <meta property="og:title" content="SP 과학 전문 학원 블로그">
+  <meta property="og:description" content="최적화된 과학 학습 팁과 성적 향상 노하우를 연재합니다.">
+  <meta property="og:image" content="https://gritscience.kr/assets/images/HOME_photo3.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css?v=20261117d">
+  <link rel="stylesheet" href="editor.css?v=20261118a">
+  <link rel="stylesheet" href="consult.css?v=20261206b">
+  <script src="editor.js?v=20261222a"></script>
+</head>
+<body data-page="blog">
+  <header id="site-header"></header>
+
+  <main class="container blog-wrap">
+    <section class="blog-head">
+      <h1 data-edit="head-title">SP 과학 전문 학원 블로그</h1>
+      <p data-edit="head-text">단순한 문제 풀이를 넘어, 학생 스스로 파고드는 흔들리지 않는 심화 학습 동기를 부여합니다. 최적화된 과학 학습 팁과 성적 향상 노하우를 연재합니다.</p>
+    </section>
+
+    <div class="blog-toolbar">
+      <div class="blog-tabs" id="blog-tabs" role="tablist" aria-label="블로그 분류"></div>
+      <form class="blog-search" id="blog-search" role="search">
+        <label class="sr-only" for="blog-q">블로그 검색</label>
+        <input id="blog-q" type="search" placeholder="글 검색" autocomplete="off">
+        <button type="button" class="search-btn" id="blog-search-btn" aria-label="검색 열기">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <!-- 글은 data/posts.json (글 관리 페이지) 에서, 없으면 data/posts.js 에서 불러옵니다 -->
+    <div class="post-grid" id="post-grid"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="data/posts.js?v=20261222a"></script>
+  <script src="richtext.js?v=20261205a"></script>
+  <script src="app.js?v=20261222a"></script>
+  <script src="consult.js?v=20261206b"></script>
+</body>
+</html>

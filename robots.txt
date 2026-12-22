@@ -1,0 +1,10 @@
+# SP 과학 전문 학원 - 검색엔진 안내 파일
+# 모든 페이지를 읽어도 됩니다. 편집 모드 주소(?edit), 글 관리 페이지, 제작 기록(skills)만 검색에서 뺍니다.
+User-agent: *
+Allow: /
+Disallow: /*?edit
+Disallow: /*&edit
+Disallow: /admin.html
+Disallow: /skills/
+
+Sitemap: https://gritscience.kr/sitemap.xml

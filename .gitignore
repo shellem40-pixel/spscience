@@ -1,0 +1,5 @@
+# 로컬 업로드 도우미 및 운영체제 임시 파일
+*.bat
+*.ps1
+.DS_Store
+Thumbs.db
